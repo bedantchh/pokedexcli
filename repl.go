@@ -17,7 +17,38 @@ func startRepl() {
 		if len(cleaned) == 0 {
 			continue
 		}
-		fmt.Println("echoing: ", cleaned)
+		commandName := cleaned[0]
+		availableCommands := getCommands()
+		command, ok := availableCommands[commandName]
+		if !ok {
+			fmt.Println("Invalid command")
+			fmt.Println("For getting the available commands use: help")
+			continue
+		}
+
+		command.callback()
+		// fmt.Println("echoing: ", cleaned)
+	}
+}
+
+type cliCommand struct {
+	name        string
+	description string
+	callback    func() error
+}
+
+func getCommands() map[string]cliCommand {
+	return map[string]cliCommand{
+		"help": {
+			name:        "help",
+			description: "Prints the help menu",
+			callback:    callbackHelp,
+		},
+		"exit": {
+			name:        "exit",
+			description: "Turns off the Pokedex",
+			callback:    callbackExit,
+		},
 	}
 }
 
