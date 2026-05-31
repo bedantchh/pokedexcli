@@ -1,18 +1,16 @@
 package main
 
-import (
-	"fmt"
-	"log"
+import "github.com/bedantchh/pokedexcli/internal/pokeapi"
 
-	"github.com/bedantchh/pokedexcli/internal/pokeapi"
-)
+type config struct {
+	pokeApiClient       pokeapi.Client
+	nextLocationAreaURL *string
+	prevLocationAeraURL *string
+}
 
 func main() {
-	pokeApiClient := pokeapi.NewClient()
-	resp, err := pokeApiClient.ListLocationAreas()
-	if err != nil {
-		log.Fatal(err)
+	cfg := config{
+		pokeApiClient: pokeapi.NewClient(),
 	}
-	fmt.Println(resp)
-	// startRepl()
+	startRepl(&cfg)
 }
